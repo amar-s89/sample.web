@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YegarHost</title>
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+    <!-- Google Fonts: Montserrat + Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+
+    <style>
+         :root {
+            --bg-deep: #0a0f1c;
+            --bg-mid: #131b2e;
+            --accent: #ff6b35;
+            --accent-soft: #ff8c5a;
+            --gold: #ffc857;
+            --text-light: #eef2f7;
+            --text-muted: #a0b0c8;
+            --card-bg: #ffffff;
+            --card-text: #1c2333;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+        
+        h1,
+        h2,
+        h3,
+        .brand-text,
+        .card-heading strong {
+            font-family: 'Montserrat', sans-serif;
+        }
+        /* ─── HERO WRAPPER ─── */
+        
+        .hero-wrapper {
+            background: radial-gradient(ellipse at 15% 20%, rgba(255, 107, 53, 0.12) 0%, transparent 55%), radial-gradient(ellipse at 85% 70%, rgba(255, 200, 87, 0.08) 0%, transparent 50%), linear-gradient(145deg, #0a0f1c 0%, #141e33 55%, #0d1322 100%);
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+        /* Geometric background pattern */
+        
+        .geo-pattern {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.25;
+        }
+        
+        .hero-wrapper>.container,
+        .hero-wrapper>nav {
+            position: relative;
+            z-index: 2;
+        }
+        /* ─── NAVBAR ─── */
+        
+        .navbar {
+            background: transparent !important;
+            padding: 0.6rem 1.5rem;
+        }
+        
+        .navbar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff !important;
+            font-weight: 900;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+        }
+        
+        .brand-icon {
+            width: 34px;
+            height: 34px;
+            background: var(--accent);
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: #fff;
+            font-weight: 900;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .brand-text {
+            background: linear-gradient(90deg, #ffffff, #ffc857);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.75) !important;
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 0.5rem 0.85rem !important;
+            transition: color 0.2s;
+        }
+        
+        .nav-link:hover {
+            color: var(--gold) !important;
+        }
+        
+        .btn-access {
+            background: transparent;
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 0.75rem;
+            border: 1.5px solid var(--gold);
+            border-radius: 50px;
+            padding: 6px 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            text-decoration: none;
+            transition: all 0.25s;
+        }
+        
+        .btn-access:hover {
+            background: var(--gold);
+            color: #0a0f1c;
+        }
+        /* ─── HERO CONTENT ─── */
+        
+        .hero-content {
+            padding: 80px 0 60px;
+        }
+        
+        .hero-content h1 {
+            font-size: 2.6rem;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.15;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hero-content h1 .accent-line {
+            display: block;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .hero-content p.lead-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            max-width: 400px;
+            margin-top: 1rem;
+            line-height: 1.7;
+        }
+        
+        .region-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 1.8rem;
+        }
+        
+        .region-row .label {
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .flag-chip {
+            width: 34px;
+            height: 22px;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            flex-shrink: 0;
+            transition: transform 0.2s;
+        }
+        
+        .flag-chip:hover {
+            transform: scale(1.15);
+        }
+        /* ─── PRICING CARD (REDESIGNED) ─── */
+        
+        .plan-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px 28px 24px;
+            position: relative;
+            max-width: 300px;
+            margin: 50px auto 50px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+        
+        .plan-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--gold));
+        }
+        
+        .badge-fast {
+            position: absolute;
+            top: 14px;
+            right: -28px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.55rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 4px 36px;
+            transform: rotate(45deg);
+            box-shadow: 0 2px 8px rgba(255, 107, 53, 0.4);
+        }
+        
+        .plan-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--card-text);
+            margin-bottom: 1.1rem;
+        }
+        
+        .plan-title span {
+            color: #6b7280;
+            font-weight: 400;
+        }
+        
+        .plan-features {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1rem;
+        }
+        
+        .plan-features li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: #374151;
+            margin-bottom: 9px;
+            font-weight: 500;
+        }
+        
+        .plan-features li i {
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        
+        .icon-bolt {
+            color: var(--accent);
+        }
+        
+        .icon-check {
+            color: #34d399;
+        }
+        
+        .tag-nvme {
+            background: var(--gold);
+            color: #1c2333;
+            font-size: 0.55rem;
+            font-weight: 800;
+            padding: 1px 6px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            flex-shrink: 0;
+        }
+        
+        .price-area {
+            margin: 1.1rem 0 0.4rem;
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+        
+        .price-area .price {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--card-text);
+            line-height: 1;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .price-area .unit {
+            font-size: 0.72rem;
+            color: #9ca3af;
+            font-weight: 500;
+        }
+        
+        .btn-purchase {
+            background: var(--accent);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.8rem;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 18px;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            margin-top: 16px;
+            transition: background 0.2s, transform 0.15s;
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.35);
+        }
+        
+        .btn-purchase:hover {
+            background: #e85a2a;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+        /* ─── BOTTOM CURVE ─── */
+        
+        .bottom-curve {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1;
+            line-height: 0;
+        }
+        /* ─── RESPONSIVE ─── */
+        
+        @media (max-width: 768px) {
+            .hero-content {
+                padding: 50px 0 20px;
+            }
+            .hero-content h1 {
+                font-size: 1.9rem;
+            }
+            .plan-card {
+                margin: 20px auto 50px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hero-wrapper">
+
+        <!-- Geometric network SVG (different from original) -->
+        <svg class="geo-pattern" viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <g stroke="#ff6b35" stroke-width="0.7" fill="none" opacity="0.7">
+                <!-- Horizontal / diagonal mesh lines -->
+                <line x1="80" y1="100" x2="320" y2="40"/>
+                <line x1="320" y1="40" x2="560" y2="150"/>
+                <line x1="560" y1="150" x2="820" y2="70"/>
+                <line x1="820" y1="70" x2="1100" y2="180"/>
+                <line x1="1100" y1="180" x2="1200" y2="90"/>
+                <line x1="0" y1="260" x2="240" y2="180"/>
+                <line x1="240" y1="180" x2="480" y2="350"/>
+                <line x1="0" y1="460" x2="320" y2="390"/>
+                <line x1="320" y1="390" x2="620" y2="520"/>
+                <line x1="620" y1="520" x2="900" y2="440"/>
+                <line x1="900" y1="440" x2="1200" y2="560"/>
+                <line x1="320" y1="40" x2="240" y2="180"/>
+                <line x1="560" y1="150" x2="480" y2="350"/>
+                <line x1="820" y1="70" x2="900" y2="440"/>
+                <line x1="700" y1="260" x2="480" y2="350"/>
+                <line x1="700" y1="260" x2="900" y2="440"/>
+                <!-- Node circles -->
+                <circle cx="320" cy="40" r="4" fill="#ff6b35"/>
+                <circle cx="560" cy="150" r="4" fill="#ff6b35"/>
+                <circle cx="820" cy="70" r="4" fill="#ff6b35"/>
+                <circle cx="1100" cy="180" r="4" fill="#ff6b35"/>
+                <circle cx="240" cy="180" r="4" fill="#ff6b35"/>
+                <circle cx="480" cy="350" r="4" fill="#ff6b35"/>
+                <circle cx="700" cy="260" r="4" fill="#ff6b35"/>
+                <circle cx="900" cy="440" r="4" fill="#ff6b35"/>
+                <circle cx="320" cy="390" r="4" fill="#ff6b35"/>
+                <circle cx="620" cy="520" r="4" fill="#ff6b35"/>
+                <circle cx="900" cy="440" r="4" fill="#ff6b35"/>
+            </g>
+        </svg>
+
+        <!-- NAVBAR -->
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid px-3">
+
+                <a class="navbar-brand" href="#">
+                    <span class="brand-icon">Y</span>
+                    <span class="brand-text">YEGARHOST</span>
+                </a>
+
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false">
+                    <i class="bi bi-list text-white fs-4"></i>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNav">
+                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Hosting</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="#">Shared Hosting</a></li>
+                                <li><a class="dropdown-item" href="#">WordPress Hosting</a></li>
+                                <li><a class="dropdown-item" href="#">Business Hosting</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="#">VPS</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Pricing</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Resources</a>
+                            <ul class="dropdown-menu dropdown-menu-dark">
+                                <li><a class="dropdown-item" href="#">Tutorials</a></li>
+                                <li><a class="dropdown-item" href="#">Documentation</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+                    </ul>
+                    <a href="#" class="btn-access">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> SIGN IN
+                    </a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- HERO CONTENT -->
+        <div class="container px-4">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6 hero-content">
+                    <h1>
+                        Web Hosting Built for
+                        <span class="accent-line">Ethiopian Innovators.</span>
+                    </h1>
+                    <p class="lead-text">
+                        Fast, reliable, and affordable hosting solutions tailored for Ethiopia. Launch your next big idea with YegarHost — premium performance without the premium price.
+                    </p>
+
+                    <div class="region-row">
+                        <span class="label">Global Servers:</span>
+
+                        <!-- UK flag -->
+                        <div class="flag-chip">
+                            <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" width="34" height="22">
+                                <rect width="60" height="40" fill="#012169"/>
+                                <path d="M0,0 L60,40 M60,0 L0,40" stroke="white" stroke-width="8"/>
+                                <path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="5"/>
+                                <path d="M30,0 V40 M0,20 H60" stroke="white" stroke-width="12"/>
+                                <path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="8"/>
+                            </svg>
+                        </div>
+
+                        <!-- USA flag -->
+                        <div class="flag-chip">
+                            <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" width="34" height="22">
+                                <rect width="60" height="40" fill="#B22234"/>
+                                <rect y="6.1" width="60" height="4.6" fill="white"/>
+                                <rect y="12.3" width="60" height="4.6" fill="#B22234"/>
+                                <rect y="18.5" width="60" height="4.6" fill="white"/>
+                                <rect y="24.6" width="60" height="4.6" fill="#B22234"/>
+                                <rect y="30.8" width="60" height="4.6" fill="white"/>
+                                <rect y="35.4" width="60" height="4.6" fill="#B22234"/>
+                                <rect width="24" height="21.5" fill="#3C3B6E"/>
+                            </svg>
+                        </div>
+
+                        <!-- Germany flag -->
+                        <div class="flag-chip">
+                            <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" width="34" height="22">
+                                <rect width="60" height="13.3" fill="#000"/>
+                                <rect y="13.3" width="60" height="13.4" fill="#DD0000"/>
+                                <rect y="26.7" width="60" height="13.3" fill="#FFCE00"/>
+                            </svg>
+                        </div>
+
+                        <!-- Netherlands flag -->
+                        <div class="flag-chip">
+                            <svg viewBox="0 0 60 40" xmlns="http://www.w3.org/2000/svg" width="34" height="22">
+                                <rect width="60" height="13.3" fill="#AE1C28"/>
+                                <rect y="13.3" width="60" height="13.4" fill="#fff"/>
+                                <rect y="26.7" width="60" height="13.3" fill="#21468B"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Pricing Card -->
+                <div class="col-lg-6 d-flex justify-content-center justify-content-lg-end">
+                    <div class="plan-card">
+
+                        <div class="badge-fast">FASTEST</div>
+
+                        <div class="plan-title">
+                            <strong>PREMIUM</strong> <span>Hosting</span>
+                        </div>
+
+                        <ul class="plan-features">
+                            <li>
+                                <i class="bi bi-lightning-charge-fill icon-bolt"></i>
+                                <strong>UNLIMITED</strong>
+                                <span class="tag-nvme">NVMe</span> Storage
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill icon-check"></i>
+                                <strong>UNLIMITED</strong>&nbsp;Bandwidth
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill icon-check"></i>
+                                <strong>UNLIMITED</strong>&nbsp;Email Accounts
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill icon-check"></i>
+                                <strong>.COM</strong>&nbsp;Domain Included
+                            </li>
+                            <li>
+                                <i class="bi bi-check-circle-fill icon-check"></i> Powered by&nbsp;
+                                <span style="color:#ff6c2f;font-weight:800;font-style:italic;">cPanel</span>
+                            </li>
+                        </ul>
+
+                        <div class="price-area">
+                            <span class="price">6,800</span>
+                            <span class="unit">Birr / year</span>
+                        </div>
+
+                        <a href="#" class="btn-purchase">
+                            <i class="bi bi-cart3"></i> BUY NOW &nbsp;⭐⭐
+                        </a>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Bottom curve (different shape) -->
+        <div class="bottom-curve">
+            <svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <path d="M0,35 C480,70 960,0 1440,35 L1440,70 L0,70 Z" fill="rgba(255,255,255,0.06)"/>
+                <path d="M0,50 C360,10 1080,65 1440,40 L1440,70 L0,70 Z" fill="rgba(255,255,255,0.035)"/>
+            </svg>
+        </div>
+
+    </div>
+    <!-- /hero-wrapper -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
